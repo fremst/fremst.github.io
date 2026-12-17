@@ -59,7 +59,11 @@ img { display: block; max-width: 100%; height: auto; }
 .feature-figure figcaption { color: var(--muted); font-size: .83rem; }
 .research-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.45rem; margin-top: 1.7rem; }
 .research-grid article { border-top: 2px solid var(--line); padding-top: .9rem; }
-.experience-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 2rem; }
+.experience-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 2.5rem; }
+.skill-list { display: grid; grid-template-columns: max-content 1fr; gap: .6rem 1.2rem; margin: .8rem 0 0; line-height: 1.5; }
+.skill-list dt { font-weight: 600; }
+.skill-list dd { margin: 0; color: var(--muted); }
+.skill-list dd span { white-space: nowrap; }
 
 .publications { width: min(100% - 3rem, 58rem); }
 .page-intro { padding-block: clamp(2.8rem, 7vw, 5.4rem) 2rem; }
@@ -82,6 +86,10 @@ img { display: block; max-width: 100%; height: auto; }
 
 .site-footer { padding-block: 1.25rem 2rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; justify-content: space-between; color: var(--muted); font-size: .88rem; }
 
+@media (max-width: 57rem) {
+  .experience-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+}
+
 @media (max-width: 48rem) {
   .profile { gap: 1.65rem; grid-template-columns: minmax(0, 1fr) minmax(10rem, .56fr); }
   .feature-copy { padding: 1.3rem; }
@@ -94,7 +102,9 @@ img { display: block; max-width: 100%; height: auto; }
   .header-inner nav { gap: .85rem; }
   .wordmark { font-size: 1rem; }
   .header-inner nav a { font-size: .87rem; }
-  .profile, .feature, .research-grid, .experience-grid { grid-template-columns: 1fr; }
+  .profile, .feature, .research-grid { grid-template-columns: 1fr; }
+  .skill-list { grid-template-columns: 1fr; gap: .12rem; }
+  .skill-list dd + dt { margin-top: .65rem; }
   .profile { padding-block: 2.6rem 2.4rem; }
   .profile h1 { font-size: clamp(2.85rem, 12vw, 4.2rem); }
   .portrait { width: min(64%, 14.5rem); }
