@@ -1,62 +1,74 @@
-/* Homepage Research Showcase & Interactive Wave Diagrams (Academic Navy-Slate + Red/Blue Acoustics): Academic Navy-Slate UI harmonized with Chankyu_Kim_CV.tex
-   (#18252f ink, #485762 muted, #25465c accent) + Acoustic Red/Blue interactive SVG wave plates,
-   crisp inline SVG pause/play icon, stacked full-width scope rows, and full-width modal figures. */
-
-:root {
-  --ink: #18252f;
-  --muted: #485762;
-  --accent: #25465c;
-  --line: #d4dde3;
-  --tint: #edf2f6;
-}
-
-.wrap { width: min(100% - 3rem, 70rem); }
-.button:hover { background: #1a3548; }
+/* Round 5 Candidate B3: Academic Navy-Slate UI harmonized with Chankyu_Kim_CV.tex
+   + Acoustic Red/Blue interactive SVG wave plates, balanced single-row hero highlights,
+   responsive section headers, single-line card eyebrows, and archival full-width modals. */
 
 /* Profile hero */
 .profile {
   grid-template-columns: minmax(0, 1fr) minmax(13.5rem, 16.5rem);
-  gap: clamp(2rem, 5.5vw, 5.5rem);
-  padding-block: clamp(2.1rem, 4.5vw, 3.8rem);
+  gap: 1.55rem clamp(2rem, 5.5vw, 5.5rem);
+  padding-block: clamp(2.1rem, 4.5vw, 3.6rem);
 }
 .profile h1 { font-size: clamp(2.85rem, 6vw, 4.75rem); }
 .portrait { padding: .4rem; }
 .portrait img { transform: scale(1.055); aspect-ratio: 4 / 4.85; }
-.intro { max-width: 40rem; }
+.intro { max-width: 41rem; }
+.profile-links { margin-top: 1.35rem; }
+.profile-links .button { padding-inline: 1.15rem; }
+
+/* Full-width hero highlight bar: all 3 badges sit cleanly on 1 horizontal row on desktop (>=1024px) */
 .profile-highlights {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   gap: .45rem .6rem;
   list-style: none;
   padding: 0;
-  margin: 1.15rem 0 0;
+  margin: .1rem 0 0;
 }
 .profile-highlights li {
-  font-size: .84rem;
+  font-size: .825rem;
   font-weight: 600;
   color: var(--ink);
   background: var(--tint);
   border: 1px solid #cdd9e3;
-  padding: .24rem .64rem;
+  padding: .25rem .66rem;
   border-radius: .25rem;
+  white-space: nowrap;
 }
-.profile-links { margin-top: 1.35rem; }
-.profile-links .button { padding-inline: 1.15rem; }
 
-/* Sections */
-.section { padding-block: 2rem 3.2rem; }
-.section-heading, .research-nav, .card-actions, .figure-header {
+/* Sections & balanced heading rows */
+.section { padding-block: 2rem 3.1rem; }
+.section-heading {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: .75rem 1.4rem;
 }
+.section-heading > div:first-child {
+  flex: 1 1 26rem;
+  min-width: 0;
+}
+.section-heading > .link {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.research-nav, .card-actions, .figure-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem 1.35rem;
+}
+.research-nav {
+  flex: 0 0 auto;
+}
 .section-sub {
   color: var(--muted);
   font-size: var(--small);
-  max-width: 45rem;
+  max-width: 54rem;
   margin-top: .35rem;
+  text-wrap: balance;
 }
 
 /* Buttons & crisp inline SVG Pause/Play toggle */
@@ -79,6 +91,7 @@ button:hover { color: var(--ink); }
   background: var(--surface);
   font-size: .86rem;
   color: var(--accent);
+  white-space: nowrap;
 }
 #motion:hover {
   background: var(--tint);
@@ -137,6 +150,7 @@ button:hover { color: var(--ink); }
   letter-spacing: -.005em;
   line-height: 1.42;
   margin-bottom: .34rem;
+  text-wrap: balance;
 }
 .card-body h3 {
   font-size: clamp(1.18rem, 1.9vw, 1.36rem);
@@ -146,11 +160,11 @@ button:hover { color: var(--ink); }
 .metric-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: .36rem .42rem;
+  gap: .36rem .4rem;
   list-style: none;
   padding: 0;
   margin: 0 0 .88rem;
-  font-size: .785rem;
+  font-size: .775rem;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
 }
@@ -160,7 +174,7 @@ button:hover { color: var(--ink); }
   background: #eef3f7;
   border: 1px solid #cedae4;
   border-radius: .24rem;
-  padding: .17rem .52rem;
+  padding: .16rem .48rem;
   line-height: 1.32;
 }
 .card-body > p {
@@ -198,6 +212,7 @@ button:hover { color: var(--ink); }
 .card-scope dd {
   margin: 0;
   color: var(--ink);
+  text-wrap: pretty;
 }
 
 .card-actions {
@@ -223,12 +238,6 @@ button:hover { color: var(--ink); }
   border-color: var(--accent);
 }
 .card-actions .link { font-size: .88rem; }
-
-.illustration-note {
-  margin-top: 1.5rem;
-  color: var(--muted);
-  font-size: .88rem;
-}
 
 /* Applied R&D & Intellectual Property summary */
 .impact-grid {
@@ -261,11 +270,32 @@ button:hover { color: var(--ink); }
   font-size: .9rem;
   color: var(--muted);
   line-height: 1.55;
+  text-wrap: pretty;
 }
 .impact-card .link {
   margin-top: auto;
   padding-top: .45rem;
   font-size: .86rem;
+}
+
+/* Technical Skills: 50/50 column axis aligned with the 2x2 Research grid */
+.experience-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+.experience .skill-list {
+  grid-template-columns: minmax(9.5rem, max-content) 1fr;
+  gap: .7rem 1.25rem;
+}
+.experience .skill-list dt.skill-secondary,
+.experience .skill-list dd.skill-secondary {
+  margin-top: .35rem;
+  padding-top: .65rem;
+  border-top: 1px solid var(--line);
+  font-size: .88rem;
+}
+.experience .skill-list dt.skill-secondary {
+  color: var(--muted);
 }
 
 /* Dialog modals */
@@ -293,7 +323,11 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 .figure-header button { white-space: nowrap; }
 .evidence { padding: clamp(1rem, 3vw, 1.65rem); }
-.evidence > p { color: var(--muted); line-height: 1.6; }
+.evidence > p {
+  color: var(--muted);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
 .evidence h4 {
   margin: 1.65rem 0 .45rem;
   padding-top: 1.2rem;
@@ -323,16 +357,9 @@ body:has(dialog[open]) { overflow: hidden; }
   font-size: .88rem;
   color: var(--muted);
   line-height: 1.54;
+  text-wrap: pretty;
 }
 .evidence figcaption strong { color: var(--ink); }
-.evidence figcaption code {
-  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
-  font-size: .84em;
-  background: #eef3f7;
-  padding: .05rem .3rem;
-  border-radius: .2rem;
-  color: var(--ink);
-}
 .evidence-links {
   display: flex;
   flex-wrap: wrap;
@@ -345,15 +372,17 @@ body:has(dialog[open]) { overflow: hidden; }
 /* Responsive */
 @media (max-width: 58rem) {
   .impact-grid { grid-template-columns: 1fr; }
+  .experience-grid { grid-template-columns: 1fr; gap: 1.8rem; }
 }
 @media (max-width: 50rem) {
   .profile { grid-template-columns: 1fr 12rem; }
+  .profile-highlights li { white-space: normal; }
   .research-cards { gap: 1.85rem 1.3rem; }
   .card-actions { column-gap: .8rem; }
 }
 @media (max-width: 43rem) {
   .wrap { width: min(100% - 2rem, 34rem); }
-  .profile { grid-template-columns: 1fr; position: relative; }
+  .profile { grid-template-columns: 1fr; gap: 1.15rem; position: relative; }
   .profile h1, .affiliation { max-width: 66%; }
   .profile h1 { font-size: clamp(2.15rem, 7.2vw, 2.85rem); }
   .portrait {
@@ -367,7 +396,14 @@ body:has(dialog[open]) { overflow: hidden; }
   .intro { margin-top: 1.35rem; }
   .research-cards { grid-template-columns: 1fr; gap: 1.9rem; }
   .section-heading { align-items: flex-start; flex-direction: column; }
+  .section-heading > div:first-child { flex: none; width: 100%; }
   .research-nav { width: 100%; justify-content: space-between; }
   .section { padding-block: 1.6rem 2.4rem; }
+  .experience .skill-list { grid-template-columns: 1fr; gap: .12rem; }
+  .experience .skill-list dd.skill-secondary {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
   .figure-header { padding: .95rem 1rem; }
 }
