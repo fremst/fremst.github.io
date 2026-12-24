@@ -3,18 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Chankyu Kim, a mechanical engineering Ph.D. candidate at KAIST working on acoustic metamaterials and wave-based analog computing.">
-  <title>Chankyu Kim · Acoustic Metamaterials</title>
+  <meta name="description" content="Chankyu Kim explores acoustic and elastic metamaterials for passive wave-based analog computing, single-sided ultrasound barrier transmission, broadband planar acoustic focusing, and lightweight vibration damping at KAIST.">
+  <title>Chankyu Kim · Acoustic &amp; Elastic Metamaterials</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="variant-b.css">
+  <script src="variant-b-illustrations.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main" target="_blank" rel="noopener">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="index.html" target="_blank" rel="noopener">Chankyu Kim</a>
+      <a class="wordmark" href="index.html">Chankyu Kim</a>
       <nav aria-label="Main navigation">
-        <a href="index.html" aria-current="page" target="_blank" rel="noopener">Home</a>
-        <a href="publications.html" target="_blank" rel="noopener">Publications</a>
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="publications.html">Publications</a>
       </nav>
     </div>
   </header>
@@ -23,12 +27,17 @@
     <section class="profile" aria-labelledby="name">
       <div>
         <h1 id="name">Chankyu Kim</h1>
-        <p class="affiliation">Ph.D. Candidate in Mechanical Engineering<br>KAIST <span aria-hidden="true">·</span> <a href="https://wave.kaist.ac.kr/" target="_blank" rel="noopener">Wave Lab</a></p>
-        <p class="intro">I explore how acoustic and elastic metamaterials can push the boundaries of sound and vibration control.</p>
-        <p class="intro">My research spans wave-based analog computing, ultrasound transmission through barriers, acoustic focusing, and vibration suppression.</p>
+        <p class="affiliation">Ph.D. Candidate in Mechanical Engineering<br>KAIST <span aria-hidden="true">·</span> <a href="https://wave.kaist.ac.kr/" target="_blank" rel="noopener">Wave Lab</a> <span aria-hidden="true">·</span> <a href="mailto:ckkim@kaist.ac.kr">ckkim@kaist.ac.kr</a></p>
+        <p class="intro">I explore how acoustic and elastic metamaterials can push the boundaries of sound and vibration control—from analytical modeling and high-fidelity finite-element simulation to precision fabrication and experimental validation.</p>
+        <p class="intro">My research covers passive wave-based analog computing, single-sided ultrasound transmission through solid barriers, broadband planar acoustic focusing, and lightweight structural vibration damping.</p>
+        <ul class="profile-highlights" aria-label="Key R&amp;D highlights">
+          <li>Student lead · 8 R&amp;D projects (5 national, 3 industry)</li>
+          <li>3 granted patents · 3 applications</li>
+          <li>Theory → FEM → prototype → experiment</li>
+        </ul>
         <div class="profile-links">
-          <a class="button" href="assets/Chankyu_Kim_CV.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span></a>
-          <a class="link" href="mailto:ckkim@kaist.ac.kr">Email <span aria-hidden="true">↗</span></a>
+          <a class="button" href="assets/Chankyu_Kim_CV.pdf" target="_blank" rel="noopener">View CV <span aria-hidden="true">↗</span></a>
+          <a class="link" href="publications.html">Publications <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <figure class="portrait">
@@ -40,37 +49,280 @@
 
     <section class="section" aria-labelledby="research">
       <div class="section-heading">
-        <h2 id="research">Research</h2>
-        <a class="link" href="publications.html" target="_blank" rel="noopener">All publications <span aria-hidden="true">→</span></a>
+        <div>
+          <h2 id="research">Research</h2>
+          <p class="section-sub">Interactive wave diagrams illustrate each physical mechanism in real time. Open any card for simulation fields, experimental scans, and citations.</p>
+        </div>
+        <div class="research-nav">
+          <button type="button" id="motion" aria-pressed="false">
+            <svg class="motion-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+              <rect class="icon-pause" x="1.5" y="1.5" width="3" height="9" rx="0.6" fill="currentColor"></rect>
+              <rect class="icon-pause" x="7.5" y="1.5" width="3" height="9" rx="0.6" fill="currentColor"></rect>
+              <polygon class="icon-play" points="2.2,1.2 10.6,6 2.2,10.8" fill="currentColor"></polygon>
+            </svg>
+            <span class="motion-label">Pause animations</span>
+          </button>
+          <a class="link" href="publications.html">All publications <span aria-hidden="true">→</span></a>
+        </div>
       </div>
 
-      <article class="feature">
-        <div class="feature-copy">
-          <h3>Wave-based analog computing</h3>
-          <p>I use bilayer acoustic metagratings to implement spatial differentiation in a compact, lens-free acoustic system.</p>
-          <a class="link" href="publications.html#analog-computing" target="_blank" rel="noopener">Publication details <span aria-hidden="true">→</span></a>
-        </div>
-        <figure class="feature-figure">
-          <img src="assets/bilayer-metagrating.png" alt="Simulated acoustic fields with and without a bilayer metagrating, and analytical, numerical, and experimental pressure profiles" width="1379" height="832">
-          <figcaption>Acoustic fields and pressure profiles for spatial differentiation.</figcaption>
-        </figure>
-      </article>
+      <div class="research-cards">
+        <!-- Card 1: Wave-based analog computing -->
+        <article aria-labelledby="computing-title">
+          <div class="wave-plate" id="computing" role="img" aria-label="A filled acoustic beam cast by a target or defect passes through a lens-free comb-tooth bilayer metagrating; the uniform interior cancels to zero while sharp opposite-polarity red and blue edge beams highlight the top and bottom boundaries"></div>
+          <div class="card-body">
+            <p class="card-role">Sole first author · J. Sound Vib. 647 (2027) · KR patent application · NRF student lead</p>
+            <h3 id="computing-title">Wave-based analog computing</h3>
+            <ul class="metric-strip" aria-label="Key quantitative results">
+              <li>Lens-free compact slab</li>
+              <li>Up to ±30° incidence (5× wider)</li>
+              <li>Ultra-low-power edge extraction</li>
+            </ul>
+            <p>Conventional analog wave differentiators require bulky two-lens Fourier optics (4<em>f</em> systems) to highlight object boundaries. Cascading two closely spaced comb-tooth metagrating layers computes the spatial derivative ∂<em>p</em>/∂<em>x</em> directly in the acoustic field as a passive analog front-end—canceling uniform interiors while isolating sharp boundary peaks across ±30° incidence, enabling real-time edge imaging and defect/crack boundary detection before digital conversion.</p>
+            <dl class="card-scope" aria-label="Validated regime and target applications">
+              <dt>Validated</dt>
+              <dd>4 kHz airborne waveguide · 21-speaker, 10-mic scan · SLA 3D-printed bilayer slab</dd>
+              <dt>Applications</dt>
+              <dd>Real-time defect &amp; crack boundary detection in ultrasonic NDT · ultra-low-power analog front-end preprocessing before ADCs</dd>
+            </dl>
+            <div class="card-actions">
+              <button type="button" data-figure="computing-results" aria-haspopup="dialog" aria-label="Inspect full figures for Wave-based analog computing">Inspect full figures</button>
+              <a class="link" href="publications.html#analog-computing">Related paper <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
 
-      <div class="research-grid">
-        <article>
-          <h3>Ultrasound transmission</h3>
-          <p>Metamaterials that improve ultrasonic pulse transmission through solid barriers.</p>
-          <a class="link" href="publications.html#ultrasound" target="_blank" rel="noopener">Related paper <span aria-hidden="true">→</span></a>
+          <dialog id="computing-results" aria-labelledby="computing-detail">
+            <div class="figure-header">
+              <h3 id="computing-detail">Lens-free spatial differentiation with a bilayer metagrating</h3>
+              <form method="dialog"><button type="submit" aria-label="Close figures" autofocus>Close <span aria-hidden="true">×</span></button></form>
+            </div>
+            <div class="evidence">
+              <p>Cascading two bidirectional phase-gradient metagratings compensates the ±1st-order diffraction shift back into straight 0th-order propagation while realizing an approximately linear amplitude response |<em>T</em><sub>0</sub>| ∝ |<em>k<sub>x</sub><sup>i</sup></em>| with a π-phase contrast across <em>k<sub>x</sub><sup>i</sup></em> = 0 over −0.5 ≤ <em>k<sub>x</sub><sup>i</sup></em>/<em>k</em> ≤ 0.5 (up to ±30° incidence).</p>
+              <figure>
+                <a href="assets/figures/plate-1a-computing-concept.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/figures/plate-1a-computing-concept.png" alt="Comparison of conventional two-lens 4f Fourier analog differentiator versus the compact lens-free bilayer metagrating and its linear wavenumber transfer function"></a>
+                <figcaption><strong>Concept (Fig. 1):</strong> Replacing a bulky two-lens 4<em>f</em> Fourier differentiator (a) with a compact lens-free bilayer metagrating (b) performing in-line spatial differentiation directly in real space (Kim &amp; Jeon, <em>J. Sound Vib.</em> 647, 120100, 2027).</figcaption>
+              </figure>
+              <figure>
+                <a href="assets/figures/plate-1b-computing-unitcell.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/figures/plate-1b-computing-unitcell.png" alt="Space-coiled comb-tooth unit cell geometry, acoustic pressure fields with visco-thermal losses, and transmittance and phase shift for unit cells 1 and 2"></a>
+                <figcaption><strong>Comb-tooth unit cells (Fig. 3):</strong> Space-coiled unit-cell geometry and full-wave acoustic pressure distributions (with visco-thermal losses included) achieving high transmittance and π-phase contrast between unit cells 1 and 2.</figcaption>
+              </figure>
+              <figure>
+                <a href="assets/figures/plate-1c-computing-bilayer.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/figures/plate-1c-computing-bilayer.png" alt="Assembled bilayer metagrating pressure field with 5.47 mm spacing and linear V-shaped 0th-order transmission amplitude and pi-phase step across transverse wavenumbers"></a>
+                <figcaption><strong>Bilayer transfer function (Fig. 4c):</strong> Full-wave Floquet simulation of the assembled bilayer metagrating (optimized interlayer spacing <em>d</em> = 5.47 mm) yielding a linear V-shaped 0th-order amplitude response and π-phase flip over |<em>k<sub>x</sub><sup>i</sup></em>/<em>k</em>| ≤ 0.5.</figcaption>
+              </figure>
+              <figure>
+                <a href="assets/figures/plate-1d-computing-validation.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/figures/plate-1d-computing-validation.png" alt="Numerical and 21-speaker 10-microphone experimental waveguide setups, SLA 3D-printed sample, simulated and measured 2D acoustic pressure fields, and analytical versus measured p(x) and dp/dx profiles"></a>
+                <figcaption><strong>Experimental validation at 4 kHz (Fig. 5):</strong> 21-speaker / 10-microphone waveguide apparatus with the SLA 3D-printed sample, simulated and measured 2D pressure fields without and with the analog computer, and close agreement among analytical, COMSOL, and measured <em>p</em>(<em>x</em>) and <em>dp</em>/<em>dx</em> profiles.</figcaption>
+              </figure>
+              <div class="evidence-links">
+                <a class="link" href="publications.html#analog-computing">View J. Sound Vib. (2027) entry <span aria-hidden="true">→</span></a>
+                <a class="link" href="https://doi.org/10.1016/j.jsv.2026.120100" target="_blank" rel="noopener">Journal article (DOI) <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </dialog>
         </article>
-        <article>
-          <h3>Acoustic metalenses</h3>
-          <p>Broadband acoustic focusing with high transmission.</p>
-          <a class="link" href="publications.html#metalens" target="_blank" rel="noopener">Related paper <span aria-hidden="true">→</span></a>
+
+        <!-- Card 2: Ultrasound transmission through barriers -->
+        <article aria-labelledby="transmission-title">
+          <div class="wave-plate" id="transmission" role="img" aria-label="Comparison of 50 kHz ultrasonic pulses hitting a 25 mm solid aluminum barrier in water: the bare barrier strongly reflects over 94 percent of energy in red, while a single-sided wire-EDM metamaterial attached only on the front face matches acoustic impedance to water and transmits strong blue pulses at 6.83 times higher energy into the protected side"></div>
+          <div class="card-body">
+            <p class="card-role">Co-first author · Ultrasonics 162 (2026) · 2 patent applications · 2 national R&amp;D student leads (NRF, Korea–US)</p>
+            <h3 id="transmission-title">Ultrasound transmission through barriers</h3>
+            <ul class="metric-strip" aria-label="Key quantitative results">
+              <li>6.83× pulse energy (46.6× round-trip)</li>
+              <li>&gt;50% energy transmitted (vs. &lt;6% bare)</li>
+              <li>21.2% bandwidth (45.4–56.0 kHz)</li>
+            </ul>
+            <p>Rigid barriers such as cranial bone or sealed metal hulls reflect over 94% of incident ultrasound energy, crippling pulse-echo imaging and nondestructive testing (NDT) when the back surface is inaccessible. Attaching a two-stage, wire-EDM aluminum metamaterial solely to the accessible front face matches the barrier's input acoustic impedance to water across 45.4–56.0 kHz, transmitting 2.26× higher pulse amplitude reciprocally. A distinct co-authored study (<em>Ultrasonics</em> 164, 2026) achieves ~4× intensity gain using a triple-negative complementary metamaterial.</p>
+            <dl class="card-scope" aria-label="Validated regime and target applications">
+              <dt>Validated</dt>
+              <dd>50 kHz water tank · 25 mm Al plate · single-sided wire-EDM aluminum prototype (reciprocal)</dd>
+              <dt>Applications</dt>
+              <dd>Non-invasive transcranial brain ultrasound · single-sided sealed-vessel &amp; multilayer NDT</dd>
+            </dl>
+            <div class="card-actions">
+              <button type="button" data-figure="transmission-results" aria-haspopup="dialog" aria-label="Inspect full figures for Ultrasound transmission through barriers">Inspect full figures</button>
+              <a class="link" href="publications.html#ultrasound">Related papers <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <dialog id="transmission-results" aria-labelledby="transmission-detail">
+            <div class="figure-header">
+              <h3 id="transmission-detail">Ultrasound transmission through solid barriers (2 distinct studies)</h3>
+              <form method="dialog"><button type="submit" aria-label="Close figures" autofocus>Close <span aria-hidden="true">×</span></button></form>
+            </div>
+            <div class="evidence">
+              <h4>1. Single-sided input impedance matching via virtual intermediate layer (Co-first author · <em>Ultrasonics</em> 162, 2026)</h4>
+              <p>Decomposing the single-sided broadband matching problem with a virtual intermediate layer yields a two-stage, wire-EDM aluminum metamaterial maintaining energy transmittance &gt; 0.5 across 45.4–56.0 kHz (21.2% relative bandwidth, versus &lt; 0.06 for the bare 25 mm aluminum barrier). Ten repeated water-tank runs with 10-cycle 50 kHz pulses verify 2.26× peak pressure, 6.83× one-way pulse energy, and identical forward/backward reciprocity (46.6× round-trip echo energy).</p>
+              <figure>
+                <a href="assets/figures/plate-2a-ultrasound-concept.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/figures/plate-2a-ultrasound-concept.png" alt="Biomedical transcranial imaging and nondestructive testing motivation alongside single-sided acoustic input impedance matching schematic"></a>
+                <figcaption><strong>Motivation &amp; single-sided matching principle (Fig. 1):</strong> Overcoming severe impedance mismatch across cranial bone or sealed multilayer structures by matching <em>z</em><sub>input</sub> = <em>z<sub>w</sub></em> strictly from the accessible incident face (An<sup>†</sup>, Kim<sup>†</sup> &amp; Jeon, <em>Ultrasonics</em> 162, 107927, 2026).</figcaption>
+              </figure>
+              <figure>
+                <a href="assets/figures/plate-2b-ultrasound-topopt.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/figures/plate-2b-ultrasound-topopt.png" alt="Topology-optimized two-stage aluminum metamaterial simplified into wire-EDM rounded-corner cavities and broadband transmittance spectrum showing 21.2 percent bandwidth"></a>
+                <figcaption><strong>Topology optimization → wire-EDM design (Fig. 5):</strong> Two-stage aluminum-and-air topology-optimized architecture simplified into manufacturable rounded-corner cavities, preserving &gt;50% transmittance across a 21.2% bandwidth around 50 kHz.</figcaption>
+              </figure>
+              <figure>
+                <a href="assets/figures/plate-2c-ultrasound-setup.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/figures/plate-2c-ultrasound-setup.png" alt="Water-tank experimental apparatus with transducer, wire-EDM aluminum metamaterial attached to 25 mm barrier, and needle hydrophone"></a>
+                <figcaption><strong>Water-tank experimental apparatus &amp; prototype (Fig. 7):</strong> Automated XYZ water-tank setup and close-up of the wire-EDM <code>meta-layer 2 | meta-layer 1 | barrier</code> assembly.</figcaption>
+              </figure>
+              <figure>
+                <a href="assets/figures/plate-2d-ultrasound-measured.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/figures/plate-2d-ultrasound-measured.png" alt="Measured 50 kHz pulses and normalized intensity spectra with error bars showing 2.26x amplitude, 7.73x peak intensity, 6.83x pulse energy, and forward-backward reciprocity"></a>
+                <figcaption><strong>Measured pulse amplification &amp; reciprocity (Fig. 8):</strong> Ten-run water-tank measurements confirming 2.26× peak pressure, 7.73× peak intensity, 6.83× one-way pulse energy, and identical forward/backward transmission (46.6× round-trip echo energy).</figcaption>
+              </figure>
+
+              <h4>2. Triple-negative complementary metamaterial (Co-author · <em>Ultrasonics</em> 164, 2026)</h4>
+              <p>In a separate co-authored mechanism, a monolithic wire-EDM aluminum local-resonator slab exhibits simultaneous negative effective mass density, bulk modulus, and shear modulus near 50 kHz, acoustically canceling the elastic barrier to yield 4.03× experimental peak intensity gain over a 14.2% FWHM bandwidth (46.0–53.1 kHz) with verified reciprocity.</p>
+              <figure>
+                <a href="assets/figures/plate-2e-cmm-concept.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/figures/plate-2e-cmm-concept.png" alt="Triple-negative complementary metamaterial barrier cancellation schematic and 1D transfer-matrix model"></a>
+                <figcaption><strong>Complementary barrier cancellation (Fig. 1):</strong> Monolithic triple-negative complementary metamaterial designed to cancel the elastic barrier transfer matrix from one side (Lee, Kim &amp; Jeon, <em>Ultrasonics</em> 164, 108029, 2026).</figcaption>
+              </figure>
+              <figure>
+                <a href="assets/figures/plate-2f-cmm-validation.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/figures/plate-2f-cmm-validation.png" alt="Water-tank experimental validation of the triple-negative complementary metamaterial showing 4.03x peak intensity, 14.2 percent FWHM bandwidth, and forward-backward reciprocity"></a>
+                <figcaption><strong>Water-tank experimental validation (Fig. 6):</strong> Fabricated wire-EDM sample and pulse-transmission measurements verifying 4.03× peak intensity gain, 14.2% FWHM bandwidth (46.0–53.1 kHz), and forward/backward reciprocity.</figcaption>
+              </figure>
+              <div class="evidence-links">
+                <a class="link" href="publications.html#ultrasound">Input-impedance-matching paper <span aria-hidden="true">→</span></a>
+                <a class="link" href="https://doi.org/10.1016/j.ultras.2025.107927" target="_blank" rel="noopener">Ultrasonics 162 (DOI) <span aria-hidden="true">↗</span></a>
+                <a class="link" href="https://doi.org/10.1016/j.ultras.2026.108029" target="_blank" rel="noopener">Ultrasonics 164 (DOI) <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </dialog>
         </article>
-        <article>
-          <h3>Acoustic black holes</h3>
-          <p>Modified acoustic black holes that reduce structural vibration and radiated noise.</p>
-          <a class="link" href="publications.html#vibration-damper" target="_blank" rel="noopener">Related patent <span aria-hidden="true">→</span></a>
+
+        <!-- Card 3: Acoustic metalenses -->
+        <article aria-labelledby="focusing-title">
+          <div class="wave-plate" id="focusing" role="img" aria-label="Broadband incident blue plane waves pass through a flat graded refractive-index space-coiled planar metalens, converging smoothly along circular wavefronts into a 0.56-wavelength red focal spot with approximately 6-fold focal intensity gain over the baseline without lens"></div>
+          <div class="card-body">
+            <p class="card-role">First author · J. Sound Vib. 529 (2022) · Granted patent KR102423841B1 · NRF student lead</p>
+            <h3 id="focusing-title">Acoustic metalenses</h3>
+            <ul class="metric-strip" aria-label="Key quantitative results">
+              <li>2.5–5.5 kHz (&gt;1 octave)</li>
+              <li>~6× focal intensity gain</li>
+              <li>0.56λ focal spot (FWHM)</li>
+            </ul>
+            <p>Flat acoustic lenses promise compact beam focusing without bulky curved horns, yet real space-coiled prototypes often lose transmission efficiency to narrow-channel friction and thin-wall vibration. Modeling visco-thermal boundary dissipation and elastic wall flexure directly inside a graded refractive-index, flat space-coiled planar lens preserves broadband high transmission across more than an octave (2.5–5.5 kHz) and focuses sound into a near-diffraction-limited 0.56λ spot.</p>
+            <dl class="card-scope" aria-label="Validated regime and target applications">
+              <dt>Validated</dt>
+              <dd>2.5–5.5 kHz airborne 2D waveguide · SLA 3D-printed flat planar lens · 14-speaker scan</dd>
+              <dt>Applications</dt>
+              <dd>Flat directional acoustic sensors · compact airborne &amp; ultrasonic beam focusing</dd>
+            </dl>
+            <div class="card-actions">
+              <button type="button" data-figure="focusing-results" aria-haspopup="dialog" aria-label="Inspect full figures for Acoustic metalenses">Inspect full figures</button>
+              <a class="link" href="publications.html#metalens">Related paper <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <dialog id="focusing-results" aria-labelledby="focusing-detail">
+            <div class="figure-header">
+              <h3 id="focusing-detail">Broadband focusing with a flat planar acoustic metalens</h3>
+              <form method="dialog"><button type="submit" aria-label="Close figures" autofocus>Close <span aria-hidden="true">×</span></button></form>
+            </div>
+            <div class="evidence">
+              <p>Each space-coiled channel tapers its internal cross-section smoothly to suppress Fabry–Pérot reflections, keeps minimum channel widths well above viscous/thermal boundary layers, and shifts thin-partition structural resonances outside the 2.5–5.5 kHz operating band.</p>
+              <figure>
+                <a href="assets/figures/plate-3a-metalens-geometry.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/figures/plate-3a-metalens-geometry.png" alt="Flat graded refractive-index space-coiled planar metalens cross-section and nearly dispersion-free refractive index across 2.5, 4, and 5.5 kHz"></a>
+                <figcaption><strong>Graded refractive-index planar geometry (Fig. 7):</strong> Space-coiled unit cells achieving the target graded refractive-index distribution uniformly across 2.5–5.5 kHz (Kim, Kim &amp; Jeon, <em>J. Sound Vib.</em> 529, 116910, 2022).</figcaption>
+              </figure>
+              <figure>
+                <a href="assets/figures/plate-3b-metalens-field.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/figures/plate-3b-metalens-field.png" alt="Full-wave 4 kHz focal intensity flame map converging at 257 mm with magnified elastic wall deformation inset and axial and transverse intensity curves with visco-thermal losses and elastic deformation modeled"></a>
+                <figcaption><strong>Full-wave focusing with loss &amp; wall elasticity modeled (Fig. 8):</strong> Incident plane sound converging cleanly at (0, 257 mm) with ~6× intensity gain and 0.56λ FWHM across 2.5–5.5 kHz even with visco-thermal dissipation and thin-wall elastic deformation coupled in the simulation.</figcaption>
+              </figure>
+              <figure>
+                <a href="assets/figures/plate-3c-metalens-prototype.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/figures/plate-3c-metalens-prototype.png" alt="Experimental waveguide schematic, SLA 3D-printed flat planar acrylic metalens photograph with cut-plane showing internal space-coiled channels, 14-speaker array, and 2D waveguide setup"></a>
+                <figcaption><strong>3D-printed prototype &amp; experimental waveguide (Fig. 9):</strong> SLA 3D-printed acrylic flat planar metalens shown alongside its cut-plane cross-section, 14-speaker plane-wave source array, and 2D acrylic scanning waveguide.</figcaption>
+              </figure>
+              <figure>
+                <a href="assets/figures/plate-3d-metalens-broadband.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/figures/plate-3d-metalens-broadband.png" alt="Measured 2D acoustic fields and axial and transverse intensity profiles at 2.5, 4, and 5.5 kHz comparing without lens and with lens"></a>
+                <figcaption><strong>Broadband experimental scans across &gt;1 octave (Fig. 10):</strong> Measured 2D pressure/intensity maps comparing <code>(w/o lens)</code> and <code>(w/ lens)</code> alongside simulated and measured axial and focal-line intensity profiles at 2.5, 4.0, and 5.5 kHz (field panels use individual color scales).</figcaption>
+              </figure>
+              <div class="evidence-links">
+                <a class="link" href="publications.html#metalens">View J. Sound Vib. (2022) entry <span aria-hidden="true">→</span></a>
+                <a class="link" href="https://doi.org/10.1016/j.jsv.2022.116910" target="_blank" rel="noopener">Journal article (DOI) <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </dialog>
+        </article>
+
+        <!-- Card 4: Noise & vibration control -->
+        <article aria-labelledby="damping-title">
+          <div class="wave-plate" id="damping" role="img" aria-label="Engineering-scale comparison of a resonantly vibrating bare structural wall radiating red sound waves versus a damped wall fitted with a compact blue magnetic capsule-enclosed tapered spiral acoustic black hole damper, with a magnified inset showing the outer spiral nearly stationary while flexural vibration localizes intensely in the razor-thin viscoelastic-coated inner tip"></div>
+          <div class="card-body">
+            <p class="card-role">Co-inventor · 2 granted patents (KR102692228B1, KR102410475B1) · National &amp; industry R&amp;D student lead</p>
+            <h3 id="damping-title">Noise &amp; vibration control</h3>
+            <ul class="metric-strip" aria-label="Key quantitative results">
+              <li>14–21 dB plate resonance drop</li>
+              <li>Up to 16 dB radiated noise drop</li>
+              <li>87% lighter than damping sheets</li>
+            </ul>
+            <p>Suppressing low-frequency structural resonance and radiated noise usually demands heavy viscoelastic sheets covering wide panel areas, while liquid-filled or harsh enclosures degrade exposed absorbers. A compact, power-law tapered spiral acoustic black hole (ABH) cantilever concentrates flexural vibration right into its razor-thin damped inner tip—cutting plate resonance peaks by 14–21 dB at 87% less added mass—and a protective magnetic capsule isolates the spiral for snap-on tuning on steel and water-filled enclosures.</p>
+            <dl class="card-scope" aria-label="Validated regime and target applications">
+              <dt>Validated</dt>
+              <dd>100–800 Hz thin plate &amp; water-filled steel box · magnetic capsule-enclosed spiral ABH (KR patents)</dd>
+              <dt>Applications</dt>
+              <dd>Lightweight snap-on NVH dampers for EV &amp; appliance housings, oil-filled transformers &amp; machinery casings</dd>
+            </dl>
+            <div class="card-actions">
+              <button type="button" data-figure="damping-results" aria-haspopup="dialog" aria-label="Inspect full figures for Noise and vibration control">Inspect full figures</button>
+              <a class="link" href="publications.html#patents">Related patents <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <dialog id="damping-results" aria-labelledby="damping-detail">
+            <div class="figure-header">
+              <h3 id="damping-detail">Compact spiral ABH &amp; capsule-enclosed enclosure dampers (2 granted patents)</h3>
+              <form method="dialog"><button type="submit" aria-label="Close figures" autofocus>Close <span aria-hidden="true">×</span></button></form>
+            </div>
+            <div class="evidence">
+              <p>Coiling a power-law tapered elastic wedge (<em>h</em>(<em>x</em>) = <em>h</em><sub>0</sub> + ε<em>x<sup>m</sup></em>, <em>m</em> ≥ 2) into an Archimedean spiral keeps the thick outer turns stiff while concentrating flexural wave energy into the razor-thin damped inner tip, eliminating full-panel viscoelastic coverage and enabling detachable magnetic placement inside isolated housings.</p>
+              <figure>
+                <a href="assets/figures/plate-4a-capsule-abh-patent.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/figures/plate-4a-capsule-abh-patent.png" alt="Granted patent KR102692228B1 figures showing capsule-enclosed spiral ABH cross-section, magnetic snap-on prototype with acrylic capsule, water-filled steel box impact-hammer experiment with four submerged magnetic capsule ABHs, and measured mobility and radiated sound power reductions up to 16.9 dB"></a>
+                <figcaption><strong>Capsule-enclosed magnetic spiral ABH for liquid-filled enclosures (Granted Patent KR102692228B1, Figs. 2, 3, 6 &amp; 8):</strong> (a) Cross-section and (b) magnetic snap-on prototype (reference numerals: <code>100</code> damper assembly, <code>110</code> absorber unit, <code>111</code> mounting rod, <code>112</code> power-law tapered spiral ABH, <code>113</code> viscoelastic tip coating, <code>114</code> permanent magnet, <code>120</code> isolating capsule, <code>500</code> target enclosure wall); (c) measured driving-point mobility (up to 16.4 dB drop), radiated sound power (up to 16.9 dB drop), and 3D wall normal velocity scan across 100–500 Hz (orientation optimization validated over 100–800 Hz); (d) impact-hammer test on the water-filled steel box housing four submerged magnetic capsule ABHs (Korean labels translated into English).</figcaption>
+              </figure>
+              <figure>
+                <a href="assets/figures/plate-4b-plate-abh-patent.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/figures/plate-4b-plate-abh-patent.png" alt="Granted patent KR102410475B1 figures showing corner-oriented plate spiral ABH attachment under point-force excitation, tapered spiral profile, and 0 to 500 Hz surface-averaged plate mobility comparison achieving 14.0 to 20.8 dB resonance drops at 0.125 kg versus 1.0 kg damping sheet"></a>
+                <figcaption><strong>Corner-oriented thin-plate spiral ABH absorber (Granted Patent KR102410475B1, Figs. 3, 4 &amp; 6):</strong> (a) Corner-facing plate attachment at <em>P</em><sub>1</sub> (θ = 315°) under point-force excitation <em>F</em> at <em>PF</em>; (b) tapered Archimedean spiral profile (<code>110</code> tapered spiral body <em>h</em>(<em>x</em>) = <em>h</em><sub>0</sub> + ε<em>x<sup>m</sup></em>, <code>111</code> thick fixed base, <code>112</code> thin free tip, <code>120</code> viscoelastic tip coating, <code>150</code> mounting rod); (c) surface-averaged mobility comparison achieving 14.0–20.8 dB resonance peak drops across 150–500 Hz with a single 0.125 kg spiral ABH versus a 1.0 kg viscoelastic damping sheet (87.5% less added mass).</figcaption>
+              </figure>
+              <div class="evidence-links">
+                <a class="link" href="https://patents.google.com/patent/KR102692228B1/en" target="_blank" rel="noopener">Capsule ABH patent (KR102692228B1) <span aria-hidden="true">↗</span></a>
+                <a class="link" href="https://patents.google.com/patent/KR102410475B1/en" target="_blank" rel="noopener">Plate ABH patent (KR102410475B1) <span aria-hidden="true">↗</span></a>
+                <a class="link" href="publications.html#patents">All patents <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </dialog>
+        </article>
+      </div>
+
+      <p class="illustration-note">Interactive wave diagrams illustrate each physical mechanism. Select “Inspect full figures” for high-resolution journal and granted-patent figures, experimental scans, and study-specific citations.</p>
+    </section>
+
+    <section class="section" aria-labelledby="applied-impact">
+      <div class="section-heading">
+        <div>
+          <h2 id="applied-impact">Applied R&amp;D &amp; Intellectual Property</h2>
+          <p class="section-sub">Translating analytical wave physics into manufacturable structures, granted patents, and industry R&amp;D outcomes.</p>
+        </div>
+        <a class="link" href="publications.html#patents">All patents <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="impact-grid">
+        <article class="impact-card">
+          <span class="impact-kicker">Industry R&amp;D · Lead Student Researcher</span>
+          <h3>3 Industry-Sponsored Projects</h3>
+          <p>Served as Lead Student Researcher on vibroacoustic modeling, structural vibration mitigation, and computational design optimization across the electronics and mechanical engineering sectors.</p>
+          <a class="link" href="assets/Chankyu_Kim_CV.pdf" target="_blank" rel="noopener">Project summary in CV <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="impact-card">
+          <span class="impact-kicker">Patents · 6 Filings</span>
+          <h3>3 Granted · 3 Applications</h3>
+          <p>Granted Korean patents in vibration damping (KR102692228B1, KR102410475B1) and acoustic focusing (KR102423841B1), plus applications in ultrasound barrier penetration—US20250175138A1 (Appl. No. 18/957,145) and KR20250078082A (Appl. No. 10-2023-0165813)—and wave-based analog computing (KR 10-2026-0103360).</p>
+          <a class="link" href="publications.html#patents">View patent records <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="impact-card">
+          <span class="impact-kicker">National R&amp;D · Lead Student Researcher</span>
+          <h3>5 Government-Funded Projects</h3>
+          <p>Served as Lead Student Researcher across 4 NRF projects and 1 Korea–US (KUCRF) project (2020–Present) spanning transcranial ultrasound metamaterials, analog wave computing, broadband metalenses, and modified ABHs.</p>
+          <a class="link" href="publications.html">Associated publications <span aria-hidden="true">→</span></a>
         </article>
       </div>
     </section>

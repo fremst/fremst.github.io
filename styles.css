@@ -2,11 +2,11 @@
   color-scheme: light;
   --paper: #fafaf7;
   --surface: #fff;
-  --ink: #172826;
-  --muted: #51605d;
-  --accent: #235c53;
-  --line: #d8dfda;
-  --tint: #ecf2ee;
+  --ink: #18252f;
+  --muted: #485762;
+  --accent: #25465c;
+  --line: #d4dde3;
+  --tint: #edf2f6;
   --serif: Georgia, 'Times New Roman', serif;
   --sans: system-ui, 'Segoe UI', sans-serif;
   --text: 1rem;
@@ -47,7 +47,7 @@ img { display: block; max-width: 100%; height: auto; }
 .button, .link { display: inline-flex; align-items: center; gap: .4rem; font-size: var(--small); font-weight: 600; text-decoration: none; }
 .link:hover { text-decoration: underline; }
 .button { border: 1px solid var(--accent); background: var(--accent); color: white; padding: .48rem .9rem; min-width: 4.8rem; justify-content: center; text-decoration: none; border-radius: .3rem; }
-.button:hover { background: #16483f; }
+.button:hover { background: #1a3548; }
 .portrait { padding: .62rem; background: var(--surface); border: 1px solid var(--line); }
 .portrait-crop { overflow: hidden; }
 .portrait img { object-fit: cover; object-position: 50% 38%; width: 100%; aspect-ratio: 4 / 4.45; transform: scale(1.035); }
