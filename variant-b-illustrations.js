@@ -1,10 +1,10 @@
-// Round 5 Candidate B3: Precision-Mechanics Acoustic Red/Blue Interactive Physics SVG Plates.
-// Key Round 5 refinements:
-//   - Card 1: Strictly collinear +/-1 gapPulses (slope ±22/35) capped before arrowheads; airy Target / defect block & Interior -> 0
-//   - Card 2: Dark slate (#18252f) metamaterial slab, clean "+ Single-sided metamaterial" header, consistent bare-vs-energy labels, single "Protected / inaccessible side" footer
-//   - Card 3: Pure white air-channel planar metalens (no translucent blue cell tint boxes), crisp 1.4px baffles, "Planar metalens", "0.56λ focal spot"
-//   - Card 4: "Resonant vibration & noise", "+ Encapsulated spiral ABH", "14–21 dB peak reduction", "Up to 16.9 dB sound power reduction",
-//             "Encapsulated ABH detail", centered italic-serif math + upright sans "taper", centered neutral-slate permanent magnet & mounting rod
+// Round 6 Candidate C2: Precision-Mechanics Acoustic Red/Blue Interactive Physics SVG Plates.
+// Key Round 6 physics refinement:
+//   - Card 1: Eliminated longitudinal-left vs. transverse-right representation mismatch!
+//             Right output renders the exact same 2D longitudinal acoustic pressure wavefronts
+//             (alternating red +p / blue -p crests, identical lam = 29 px & speed) confined smoothly
+//             to the top & bottom edge beams, locked strictly 180 deg (pi) out of phase at every x,
+//             with t = 0 phase tuned so the leading crest near ∂p/∂x is red (+) on top & blue (−) on bottom.
 
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
@@ -88,6 +88,9 @@
 
   // =========================================================================
   // 1. WAVE-BASED ANALOG COMPUTING (Edge Imaging via Comb-Tooth Bilayer)
+  //    Unified 2D longitudinal acoustic pressure representation on both sides:
+  //    red = +p, blue = -p, identical wavelength (29 px) & wave speed.
+  //    Top & bottom output edge beams are locked strictly 180 deg out of phase.
   // =========================================================================
   function buildComputing() {
     const svg = createSvg('computing');
@@ -95,6 +98,8 @@
 
     const yTop = 112;
     const yBot = 212;
+    const xOutL = 348;
+    const xOutR = 478;
     const sEdge = 7.0;
     const sech2 = u => {
       const c = Math.cosh(u);
@@ -103,14 +108,44 @@
     const envIn = y => 0.5 * (Math.tanh((y - yTop) / sEdge) - Math.tanh((y - yBot) / sEdge));
     const envOut = y => sech2((y - yTop) / sEdge) - sech2((y - yBot) / sEdge);
 
-    // Subtle horizontal boundary alignment guides connecting target edges -> derivative peaks -> edge detector strip
+    // SVG <defs>: smooth vertical beam-envelope gradients & clipPath for 2D longitudinal edge beams
+    const defs = el('defs');
+    const makeVertGrad = (id, color, peakOp, midOp) => {
+      const g = el('linearGradient', { id, x1: '0', y1: '0', x2: '0', y2: '1' });
+      g.appendChild(el('stop', { offset: '0%', 'stop-color': color, 'stop-opacity': '0' }));
+      g.appendChild(el('stop', { offset: '22%', 'stop-color': color, 'stop-opacity': String(midOp) }));
+      g.appendChild(el('stop', { offset: '50%', 'stop-color': color, 'stop-opacity': String(peakOp) }));
+      g.appendChild(el('stop', { offset: '78%', 'stop-color': color, 'stop-opacity': String(midOp) }));
+      g.appendChild(el('stop', { offset: '100%', 'stop-color': color, 'stop-opacity': '0' }));
+      return g;
+    };
+    defs.appendChild(makeVertGrad('c1-red-glow', PAL.red, 0.32, 0.14));
+    defs.appendChild(makeVertGrad('c1-blue-glow', PAL.blue, 0.32, 0.14));
+    defs.appendChild(makeVertGrad('c1-red-core', PAL.red, 0.92, 0.52));
+    defs.appendChild(makeVertGrad('c1-blue-core', PAL.blue, 0.92, 0.52));
+
+    const outClip = el('clipPath', { id: 'c1-out-clip' });
+    outClip.appendChild(el('rect', { x: xOutL, y: 70, width: xOutR - xOutL, height: 184 }));
+    defs.appendChild(outClip);
+    svg.appendChild(defs);
+
+    // Clean neutral slate horizontal boundary guides across the wave field (keeps alternating red/blue crests crisp)
     svg.appendChild(el('line', {
-      x1: 66, y1: yTop, x2: 574, y2: yTop,
-      stroke: PAL.red, 'stroke-width': 1.1, 'stroke-dasharray': '4 4', opacity: 0.46
+      x1: 66, y1: yTop, x2: 522, y2: yTop,
+      stroke: '#9eb0be', 'stroke-width': 1.0, 'stroke-dasharray': '4 4', opacity: 0.55
     }));
     svg.appendChild(el('line', {
-      x1: 66, y1: yBot, x2: 574, y2: yBot,
-      stroke: PAL.blue, 'stroke-width': 1.1, 'stroke-dasharray': '4 4', opacity: 0.46
+      x1: 66, y1: yBot, x2: 522, y2: yBot,
+      stroke: '#9eb0be', 'stroke-width': 1.0, 'stroke-dasharray': '4 4', opacity: 0.55
+    }));
+    // Polarity-matched alignment guides only between the derivative peaks and Edge detector strip
+    svg.appendChild(el('line', {
+      x1: 522, y1: yTop, x2: 572, y2: yTop,
+      stroke: PAL.red, 'stroke-width': 1.1, 'stroke-dasharray': '3 3', opacity: 0.62
+    }));
+    svg.appendChild(el('line', {
+      x1: 488, y1: yBot, x2: 572, y2: yBot,
+      stroke: PAL.blue, 'stroke-width': 1.1, 'stroke-dasharray': '3 3', opacity: 0.62
     }));
 
     // Airy filled Target / defect block silhouette on far left (x=12..66, width=54 px)
@@ -136,17 +171,17 @@
     svg.appendChild(el('path', { d: dInFill, fill: PAL.blue, opacity: 0.14 }));
     svg.appendChild(el('path', { d: dInLine, fill: 'none', stroke: PAL.blue, 'stroke-width': 2.2 }));
 
-    // Wide, uniformly filled flat-top acoustic beam (x=106..238, strictly within [yTop, yBot])
+    // Wide, uniformly filled flat-top 2D longitudinal acoustic beam (x=106..238, strictly within [yTop, yBot])
     const xInL = 106;
     const xInR = 238;
     svg.appendChild(el('rect', {
       x: xInL, y: yTop, width: xInR - xInL, height: yBot - yTop,
-      fill: PAL.blue, opacity: 0.06
+      fill: PAL.blue, opacity: 0.055
     }));
     const inFieldGroup = el('g');
     svg.appendChild(inFieldGroup);
 
-    const lamIn = 29;
+    const lam = 29;
     const nInCrests = 7;
     const inCrests = [];
     for (let i = 0; i < nInCrests; i++) {
@@ -189,13 +224,11 @@
 
     const gapCenters = [138, 186];
     for (const yc of gapCenters) {
-      // +1 upward ray (acoustic red)
       gapGroup.appendChild(el('line', {
         x1: rayX1, y1: yc + 11, x2: rayX2, y2: yc - 11,
         stroke: PAL.red, 'stroke-width': 1.85, opacity: 0.78
       }));
       gapGroup.appendChild(orientedArrow(tipX, yc - 11 - tipExtY, -gapAngle, PAL.red, 3.3, 6.2));
-      // -1 downward ray (acoustic blue)
       gapGroup.appendChild(el('line', {
         x1: rayX1, y1: yc - 11, x2: rayX2, y2: yc + 11,
         stroke: PAL.blue, 'stroke-width': 1.85, opacity: 0.78
@@ -270,24 +303,55 @@
     addText(svg, xL2 + layerW / 2, 56, 'L2', { size: 13, weight: '700', color: PAL.ink });
     addText(svg, (xGapL + xGapR) / 2, 276, '±1 → 0th', { size: 13, weight: '700', color: PAL.blue });
 
-    // Right Output: Canceled uniform interior + sharp opposite-polarity red (+) / blue (-) edge beams
-    const xOutL = 348;
-    const xOutR = 478;
-    svg.appendChild(el('rect', { x: xOutL, y: yTop - 15, width: xOutR - xOutL, height: 30, rx: 6, fill: PAL.red, opacity: 0.08 }));
-    svg.appendChild(el('rect', { x: xOutL, y: yTop - 7, width: xOutR - xOutL, height: 14, rx: 4, fill: PAL.red, opacity: 0.11 }));
-    svg.appendChild(el('rect', { x: xOutL, y: yBot - 15, width: xOutR - xOutL, height: 30, rx: 6, fill: PAL.blue, opacity: 0.08 }));
-    svg.appendChild(el('rect', { x: xOutL, y: yBot - 7, width: xOutR - xOutL, height: 14, rx: 4, fill: PAL.blue, opacity: 0.11 }));
+    // Right Output: Same 2D longitudinal pressure-wavefront representation as input!
+    // Neutral subtle corridors isolate the top & bottom edge beams while the interior stays completely blank (p = 0)
+    const beamHalfH = 15.5;
+    const coreHalfH = 13.5;
+    svg.appendChild(el('rect', {
+      x: xOutL, y: yTop - beamHalfH, width: xOutR - xOutL, height: beamHalfH * 2, rx: 8,
+      fill: '#eef3f8', opacity: 0.72
+    }));
+    svg.appendChild(el('rect', {
+      x: xOutL, y: yBot - beamHalfH, width: xOutR - xOutL, height: beamHalfH * 2, rx: 8,
+      fill: '#eef3f8', opacity: 0.72
+    }));
 
-    const topWaveFill = el('path', { fill: PAL.red, opacity: 0.24 });
-    const topWaveLine = el('path', { fill: 'none', stroke: PAL.red, 'stroke-width': 2.2, 'stroke-linejoin': 'round' });
-    const botWaveFill = el('path', { fill: PAL.blue, opacity: 0.24 });
-    const botWaveLine = el('path', { fill: 'none', stroke: PAL.blue, 'stroke-width': 2.2, 'stroke-linejoin': 'round' });
-    svg.appendChild(topWaveFill);
-    svg.appendChild(topWaveLine);
-    svg.appendChild(botWaveFill);
-    svg.appendChild(botWaveLine);
+    const outFieldGroup = el('g', { 'clip-path': 'url(#c1-out-clip)' });
+    svg.appendChild(outFieldGroup);
 
-    addText(svg, 418, 166, 'Interior → 0', { size: 13, weight: '600', color: PAL.muted });
+    // Each outCrest pair enforces strict pi (180 deg) phase opposition at every x:
+    //   - Series A (xA): Top beam = RED (+p), Bottom beam = BLUE (-p)
+    //   - Series B (xB = xA + lam/2): Top beam = BLUE (-p), Bottom beam = RED (+p)
+    const nOutCrests = 7;
+    const outCrests = [];
+    for (let i = 0; i < nOutCrests; i++) {
+      const topAGlow = el('ellipse', { cx: xOutL, cy: yTop, rx: 6.2, ry: beamHalfH, fill: 'url(#c1-red-glow)', opacity: 0 });
+      const topACore = el('rect', { x: xOutL, y: yTop - coreHalfH, width: 2.9, height: coreHalfH * 2, rx: 1.45, fill: 'url(#c1-red-core)', opacity: 0 });
+      const botAGlow = el('ellipse', { cx: xOutL, cy: yBot, rx: 6.2, ry: beamHalfH, fill: 'url(#c1-blue-glow)', opacity: 0 });
+      const botACore = el('rect', { x: xOutL, y: yBot - coreHalfH, width: 2.9, height: coreHalfH * 2, rx: 1.45, fill: 'url(#c1-blue-core)', opacity: 0 });
+
+      const topBGlow = el('ellipse', { cx: xOutL, cy: yTop, rx: 6.2, ry: beamHalfH, fill: 'url(#c1-blue-glow)', opacity: 0 });
+      const topBCore = el('rect', { x: xOutL, y: yTop - coreHalfH, width: 2.9, height: coreHalfH * 2, rx: 1.45, fill: 'url(#c1-blue-core)', opacity: 0 });
+      const botBGlow = el('ellipse', { cx: xOutL, cy: yBot, rx: 6.2, ry: beamHalfH, fill: 'url(#c1-red-glow)', opacity: 0 });
+      const botBCore = el('rect', { x: xOutL, y: yBot - coreHalfH, width: 2.9, height: coreHalfH * 2, rx: 1.45, fill: 'url(#c1-red-core)', opacity: 0 });
+
+      outFieldGroup.appendChild(topAGlow);
+      outFieldGroup.appendChild(topACore);
+      outFieldGroup.appendChild(botAGlow);
+      outFieldGroup.appendChild(botACore);
+      outFieldGroup.appendChild(topBGlow);
+      outFieldGroup.appendChild(topBCore);
+      outFieldGroup.appendChild(botBGlow);
+      outFieldGroup.appendChild(botBCore);
+
+      outCrests.push({
+        topAGlow, topACore, botAGlow, botACore,
+        topBGlow, topBCore, botBGlow, botBCore,
+        idx: i
+      });
+    }
+
+    addText(svg, 415, 166, 'Interior → 0', { size: 13, weight: '600', color: PAL.muted });
 
     // Right output derivative profile ∂p/∂x (zero axis x=522; + red peak top, - blue peak bottom)
     svg.appendChild(el('line', { x1: 522, y1: 66, x2: 522, y2: 260, stroke: PAL.hairline, 'stroke-width': 1.2 }));
@@ -349,17 +413,16 @@
     addText(svg, 294, 306, 'Lens-free · compact slab', { size: 13, weight: '600', color: PAL.muted });
     addText(svg, 492, 306, 'Passive edge image', { size: 13, weight: '700', color: PAL.red });
 
-    const kOut = (2 * Math.PI) / 28;
-    const spanOut = xOutR - xOutL;
     const pulseDx = 9;
-    const pulseDy = pulseDx * raySlope; // exact 5.6571 px -> 100% collinear with ±22/35 guide rays!
+    const pulseDy = pulseDx * raySlope; // exact 5.6571 px -> 100% collinear with ±22/35 guide rays
 
     return t => {
-      const shift = (t * 24) % lamIn;
+      // Unified wavelength (29 px) & propagation speed across both input and output 2D pressure fields
+      const shift = (t * 24) % lam;
 
       for (const c of inCrests) {
-        const xP = xInL - lamIn + c.idx * lamIn + shift;
-        const xN = xP + lamIn * 0.5;
+        const xP = xInL - lam + c.idx * lam + shift;
+        const xN = xP + lam * 0.5;
 
         const opP = (xP >= xInL + 2 && xP <= xInR - 2)
           ? Math.min(1, (xP - xInL) / 14) * Math.min(1, (xInR - xP) / 14)
@@ -420,30 +483,56 @@
         gp.pDn.setAttribute('opacity', op.toFixed(3));
       }
 
-      // Continuous opposite-polarity oscillating edge beams (+ red top, - blue bottom)
-      const phase = t * 2 * Math.PI * 0.80;
-      let dTopL = '';
-      let dTopF = `M ${xOutL} ${yTop} `;
-      let dBotL = '';
-      let dBotF = `M ${xOutL} ${yBot} `;
-      for (let dx = 0; dx <= spanOut; dx += 2) {
-        const x = xOutL + dx;
-        const win = Math.min(1, dx / 16) * Math.min(1, (spanOut - dx) / 14);
-        const wTop = 12.2 * win * Math.sin(kOut * dx - phase);
-        const wBot = -wTop;
-        const yt = yTop - wTop;
-        const yb = yBot - wBot;
-        dTopL += (dx === 0 ? 'M ' : 'L ') + `${x} ${yt.toFixed(1)} `;
-        dTopF += `L ${x} ${yt.toFixed(1)} `;
-        dBotL += (dx === 0 ? 'M ' : 'L ') + `${x} ${yb.toFixed(1)} `;
-        dBotF += `L ${x} ${yb.toFixed(1)} `;
+      // 2D longitudinal edge beams (xOutL=348..xOutR=478) with strict pi phase lock between top & bottom.
+      // At t=0 (shift=0), leading crest xA[5] = 466 is RED (+p) on top & BLUE (-p) on bottom; xB[5] = 480.5 is off-stage.
+      for (const oc of outCrests) {
+        const xA = (xOutL - lam + 2) + oc.idx * lam + shift;
+        const xB = xA + lam * 0.5;
+
+        const opA = (xA > xOutL && xA < xOutR)
+          ? Math.min(1, (xA - xOutL) / 14) * Math.min(1, (xOutR - xA) / 10)
+          : 0;
+        if (opA > 0.01) {
+          const opStr = opA.toFixed(3);
+          const cxStr = xA.toFixed(1);
+          const rxStr = (xA - 1.45).toFixed(1);
+          oc.topAGlow.setAttribute('cx', cxStr);
+          oc.topAGlow.setAttribute('opacity', opStr);
+          oc.topACore.setAttribute('x', rxStr);
+          oc.topACore.setAttribute('opacity', opStr);
+          oc.botAGlow.setAttribute('cx', cxStr);
+          oc.botAGlow.setAttribute('opacity', opStr);
+          oc.botACore.setAttribute('x', rxStr);
+          oc.botACore.setAttribute('opacity', opStr);
+        } else {
+          oc.topAGlow.setAttribute('opacity', '0');
+          oc.topACore.setAttribute('opacity', '0');
+          oc.botAGlow.setAttribute('opacity', '0');
+          oc.botACore.setAttribute('opacity', '0');
+        }
+
+        const opB = (xB > xOutL && xB < xOutR)
+          ? Math.min(1, (xB - xOutL) / 14) * Math.min(1, (xOutR - xB) / 10)
+          : 0;
+        if (opB > 0.01) {
+          const opStr = opB.toFixed(3);
+          const cxStr = xB.toFixed(1);
+          const rxStr = (xB - 1.45).toFixed(1);
+          oc.topBGlow.setAttribute('cx', cxStr);
+          oc.topBGlow.setAttribute('opacity', opStr);
+          oc.topBCore.setAttribute('x', rxStr);
+          oc.topBCore.setAttribute('opacity', opStr);
+          oc.botBGlow.setAttribute('cx', cxStr);
+          oc.botBGlow.setAttribute('opacity', opStr);
+          oc.botBCore.setAttribute('x', rxStr);
+          oc.botBCore.setAttribute('opacity', opStr);
+        } else {
+          oc.topBGlow.setAttribute('opacity', '0');
+          oc.topBCore.setAttribute('opacity', '0');
+          oc.botBGlow.setAttribute('opacity', '0');
+          oc.botBCore.setAttribute('opacity', '0');
+        }
       }
-      dTopF += `L ${xOutR} ${yTop} Z`;
-      dBotF += `L ${xOutR} ${yBot} Z`;
-      topWaveLine.setAttribute('d', dTopL);
-      topWaveFill.setAttribute('d', dTopF);
-      botWaveLine.setAttribute('d', dBotL);
-      botWaveFill.setAttribute('d', dBotF);
     };
   }
 
@@ -807,7 +896,7 @@
     }));
     addText(svg, xBase1 + 22, yF + 48, 'w/o lens', { size: 13, weight: '600', color: PAL.muted, anchor: 'start' });
 
-    // Top header & footer labels (clean spacing, no pleonastic "Flat planar" or undefined "FWHM")
+    // Top header & footer labels
     addText(svg, 66, 24, 'Plane wave', { size: 13.5, weight: '700', color: PAL.muted });
     addText(svg, 182, 24, 'Planar metalens', { size: 13.5, weight: '700', color: PAL.ink });
     addText(svg, 366, 24, 'Broadband focus (2.5–5.5 kHz)', { size: 13.5, weight: '700', color: PAL.blue });
@@ -996,7 +1085,6 @@
     addText(svg, icx, 36, 'Encapsulated ABH detail', { size: 13.5, weight: '700', color: PAL.ink });
 
     // Centered on icx: italic Georgia serif math h(x) and x^m, upright sans ∝ and "taper"
-    // Separate explicitly anchored nodes guarantee exact centering & zero overlap across all browsers and SVG renderers
     addText(svg, icx - 21, 56, 'h(x)', { math: true, italic: true, size: 13.5, weight: '400', color: PAL.blue, anchor: 'end' });
     addText(svg, icx - 13, 56, '∝', { math: false, italic: false, size: 13.5, weight: '400', color: PAL.blue, anchor: 'middle' });
     const xmNode = el('text', {

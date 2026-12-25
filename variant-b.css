@@ -1,6 +1,9 @@
-/* Round 5 Candidate B3: Academic Navy-Slate UI harmonized with Chankyu_Kim_CV.tex
+/* Round 6 Candidate C2: Academic Navy-Slate UI harmonized with Chankyu_Kim_CV.tex
    + Acoustic Red/Blue interactive SVG wave plates, balanced single-row hero highlights,
-   responsive section headers, single-line card eyebrows, and archival full-width modals. */
+   responsive section headers, single-line card eyebrows, mobile inline-math protection,
+   and archival full-width modals. */
+
+.nowrap { white-space: nowrap; }
 
 /* Profile hero */
 .profile {
